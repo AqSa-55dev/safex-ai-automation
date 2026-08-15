@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeX Solutions — AI Automation for Small Businesses</title>
+<meta name="description" content="SafeX Solutions helps small businesses save hours every week with practical AI automation — chatbots, workflow automation, and smart document handling. Book a free consultation.">
+<link rel="icon" type="image/png" href="safex-icon.png">
+<style>
+  :root{
+    --ink:#0b1220;
+    --ink-soft:#3b4a63;
+    --bg:#f6f8fc;
+    --card:#ffffff;
+    --brand:#2563eb;
+    --brand-dark:#1d4ed8;
+    --accent:#06b6d4;
+    --line:#e3e9f4;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{display:flex;align-items:center;text-decoration:none;}
+  .logo img{height:40px;width:auto;display:block;}
+  .nav-links{display:flex;gap:26px;align-items:center;}
+  .nav-links a{color:var(--ink-soft);text-decoration:none;font-size:.95rem;font-weight:500;}
+  .nav-links a:hover{color:var(--brand);}
+  .btn{
+    display:inline-block;padding:12px 24px;border-radius:10px;font-weight:700;font-size:.95rem;
+    text-decoration:none;transition:transform .15s ease, box-shadow .15s ease;cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(37,99,235,.28);}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);}
+  .btn-ghost{background:transparent;color:var(--brand);border:2px solid var(--brand);}
+  .btn-ghost:hover{background:rgba(37,99,235,.06);}
+  .nav-cta{padding:9px 18px;}
+  @media(max-width:720px){.nav-links a:not(.nav-cta){display:none;}}
+
+  /* HERO */
+  header.hero{
+    background:
+      radial-gradient(900px 420px at 85% -10%, rgba(6,182,212,.16), transparent 60%),
+      radial-gradient(700px 380px at 8% 10%, rgba(37,99,235,.14), transparent 60%),
+      var(--bg);
+    padding:88px 0 72px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;}}
+  .eyebrow{
+    display:inline-block;background:rgba(37,99,235,.1);color:var(--brand-dark);
+    font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:6px 14px;border-radius:999px;margin-bottom:18px;
+  }
+  h1{font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.12;letter-spacing:-.03em;font-weight:800;}
+  h1 .grad{background:linear-gradient(90deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p.lead{margin:20px 0 30px;font-size:1.15rem;color:var(--ink-soft);max-width:34rem;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-note{margin-top:16px;font-size:.88rem;color:var(--ink-soft);}
+
+  /* Hero illustration card */
+  .hero-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 20px 50px rgba(11,18,32,.08);padding:26px;
+  }
+  .hero-card h3{font-size:.95rem;color:var(--ink-soft);font-weight:600;margin-bottom:16px;}
+  .task{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;background:var(--bg);margin-bottom:10px;font-size:.92rem;}
+  .task .dot{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:.75rem;font-weight:800;}
+  .task s{color:#94a3b8;}
+  .task .tag{margin-left:auto;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#dcfce7;color:#15803d;white-space:nowrap;}
+
+  /* SECTIONS */
+  section{padding:76px 0;}
+  section.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .sec-head{text-align:center;max-width:44rem;margin:0 auto 48px;}
+  .sec-head h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;font-weight:800;}
+  .sec-head p{margin-top:12px;color:var(--ink-soft);font-size:1.05rem;}
+
+  /* CARDS */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media(max-width:860px){.cards{grid-template-columns:1fr;}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  section.alt .card{background:var(--bg);}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(11,18,32,.08);}
+  .icon{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;
+    background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(6,182,212,.12));
+  }
+  .card h3{font-size:1.12rem;margin-bottom:10px;font-weight:700;}
+  .card p{color:var(--ink-soft);font-size:.95rem;}
+  .card ul{margin-top:12px;padding-left:0;list-style:none;}
+  .card ul li{color:var(--ink-soft);font-size:.9rem;padding:4px 0 4px 22px;position:relative;}
+  .card ul li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800;}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step;}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr;}}
+  .step{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative;}
+  .step .num{
+    width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    background:var(--brand);color:#fff;font-weight:800;font-size:.95rem;margin-bottom:14px;
+  }
+  .step h3{font-size:1rem;font-weight:700;margin-bottom:6px;}
+  .step p{font-size:.88rem;color:var(--ink-soft);}
+
+  /* WHY */
+  .why{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:820px;margin:0 auto;}
+  @media(max-width:720px){.why{grid-template-columns:1fr;}}
+  .why-item{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
+  .why-item .mark{flex:0 0 34px;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(6,182,212,.13);color:#0891b2;font-weight:900;}
+  .why-item h3{font-size:1rem;font-weight:700;}
+  .why-item p{font-size:.9rem;color:var(--ink-soft);margin-top:3px;}
+
+  /* CTA / FORM */
+  .cta-band{
+    background:linear-gradient(120deg,#0b1220,#16264a 55%,#123c52);
+    border-radius:22px;padding:56px 40px;color:#fff;
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  }
+  @media(max-width:860px){.cta-band{grid-template-columns:1fr;padding:40px 26px;}}
+  .cta-band h2{font-size:clamp(1.5rem,2.8vw,2rem);letter-spacing:-.02em;font-weight:800;}
+  .cta-band p{margin-top:12px;color:#c3d0e8;font-size:1rem;max-width:30rem;}
+  .cta-band .fineprint{margin-top:18px;font-size:.82rem;color:#8fa3c4;}
+  form{background:#fff;border-radius:var(--radius);padding:26px;color:var(--ink);}
+  form h3{font-size:1.05rem;margin-bottom:16px;font-weight:800;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:.82rem;font-weight:700;margin-bottom:5px;color:var(--ink-soft);}
+  .field input,.field select,.field textarea{
+    width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:9px;
+    font-size:.95rem;font-family:inherit;background:#fbfcfe;color:var(--ink);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand);}
+  form .btn{width:100%;margin-top:4px;}
+
+  /* FOOTER */
+  footer{padding:40px 0;border-top:1px solid var(--line);background:var(--card);}
+  .foot{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;color:var(--ink-soft);font-size:.88rem;}
+  .foot a{color:var(--brand);text-decoration:none;}
+  .foot a:hover{text-decoration:underline;}
+  .foot-col strong{color:var(--ink);}
+  .foot-col p{margin-top:4px;}
+  .foot-logo{height:32px;width:auto;display:block;margin-bottom:8px;}
+  .foot-bottom{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);text-align:center;color:#94a3b8;font-size:.8rem;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top"><img src="safex-logo.png" alt="SafeX Solutions"></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#why">Why SafeX</a>
+      <a class="btn btn-primary nav-cta" href="#contact">Free Consultation</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">AI Automation · SafeX Solutions</span>
+      <h1>Stop drowning in busywork. <span class="grad">Let AI handle the repetitive stuff.</span></h1>
+      <p class="lead">SafeX Solutions helps small businesses and startups save hours every week with practical, affordable AI automation — customer chatbots, workflow automation, and smart document handling. No jargon, no huge budgets.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#contact">Book a Free Consultation</a>
+        <a class="btn btn-ghost" href="#services">See What We Automate</a>
+      </div>
+      <p class="hero-note">Free 30‑minute consultation · No obligation · We'll tell you honestly if AI isn't the right fit</p>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <h3>A typical week, automated with SafeX</h3>
+      <div class="task"><span class="dot" style="background:#2563eb;">✓</span><s>Reply to 40+ repeat customer questions</s><span class="tag">Chatbot</span></div>
+      <div class="task"><span class="dot" style="background:#06b6d4;">✓</span><s>Copy orders from WhatsApp into Excel</s><span class="tag">Automated</span></div>
+      <div class="task"><span class="dot" style="background:#7c3aed;">✓</span><s>Chase invoices &amp; send reminders</s><span class="tag">Automated</span></div>
+      <div class="task"><span class="dot" style="background:#0ea5e9;">✓</span><s>Sort &amp; summarise incoming emails</s><span class="tag">AI Assist</span></div>
+      <div class="task" style="margin-bottom:0;"><span class="dot" style="background:#16a34a;">→</span><strong>Focus on actual customers</strong><span class="tag" style="background:#dbeafe;color:#1d4ed8;">You</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="services" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What we can automate for you</h2>
+      <p>Practical AI solutions built around the way your business already works — not the other way around.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>AI Chatbots &amp; Customer Support</h3>
+        <p>A friendly assistant on your website or WhatsApp that answers common questions, takes bookings, and collects leads — even at 2 AM.</p>
+        <ul>
+          <li>Answers FAQs instantly, 24/7</li>
+          <li>Captures customer details for you</li>
+          <li>Hands over to a human when needed</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0891b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        </div>
+        <h3>Workflow Automation</h3>
+        <p>Connect the tools you already use — email, spreadsheets, WhatsApp, invoicing — so data moves by itself instead of being retyped.</p>
+        <ul>
+          <li>Orders and enquiries auto-logged</li>
+          <li>Automatic follow-ups &amp; reminders</li>
+          <li>Fewer manual errors, less double entry</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3>Smart Document Handling</h3>
+        <p>Let AI read, sort, and summarise the paperwork — invoices, CVs, forms, and long email threads — so you only see what matters.</p>
+        <ul>
+          <li>Extract data from invoices &amp; forms</li>
+          <li>Summarise long documents in seconds</li>
+          <li>Organised records without the filing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How it works</h2>
+      <p>Simple, transparent, and built around your budget.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Free consultation</h3><p>A 30‑minute chat about your business and where your time goes each week.</p></div>
+      <div class="step"><div class="num">2</div><h3>Honest assessment</h3><p>We identify what's worth automating — and tell you plainly if something isn't.</p></div>
+      <div class="step"><div class="num">3</div><h3>Build &amp; test</h3><p>We set up your automation and test it with you until it fits your workflow.</p></div>
+      <div class="step"><div class="num">4</div><h3>Support</h3><p>Training for you and your team, plus support so it keeps running smoothly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Why small businesses choose SafeX Solutions</h2>
+      <p>A global technology and digital solutions company serving clients in 15+ countries — automation done responsibly, with security in mind from day one.</p>
+    </div>
+    <div class="why">
+      <div class="why-item"><div class="mark">✓</div><div><h3>Security-first mindset</h3><p>SafeX Solutions has deep cybersecurity expertise, so your data and customer information are handled with care.</p></div></div>
+      <div class="why-item"><div class="mark">✓</div><div><h3>Built for small budgets</h3><p>Right-sized solutions using proven, affordable tools — not enterprise price tags.</p></div></div>
+      <div class="why-item"><div class="mark">✓</div><div><h3>Plain language, no jargon</h3><p>We explain everything in simple terms and train you to use what we build.</p></div></div>
+      <div class="why-item"><div class="mark">✓</div><div><h3>Honest advice</h3><p>If AI won't genuinely help your business, we'll say so in the first conversation — for free.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>Curious what AI could take off your plate?</h2>
+        <p>Book a free, no-pressure consultation. We'll look at your daily routine, point out 2–3 things worth automating, and give you a clear idea of effort and cost.</p>
+        <p class="fineprint">This is an exploratory conversation — no commitment required from either side.</p>
+      </div>
+      <form name="consultation" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="consultation">
+        <h3>Request your free consultation</h3>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" placeholder="Ayesha Khan" required>
+        </div>
+        <div class="field">
+          <label for="business">Business / profession</label>
+          <input id="business" name="business" type="text" placeholder="e.g. Boutique, clinic, freelancer" required>
+        </div>
+        <div class="field">
+          <label for="contact-info">Email or WhatsApp number</label>
+          <input id="contact-info" name="contact" type="text" placeholder="you@example.com or 03xx-xxxxxxx" required>
+        </div>
+        <div class="field">
+          <label for="challenge">What eats up most of your time? (optional)</label>
+          <textarea id="challenge" name="challenge" rows="3" placeholder="e.g. Answering the same customer questions all day…"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Request Free Consultation</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-col">
+        <img class="foot-logo" src="safex-logo.png" alt="SafeX Solutions">
+        <p><strong>SafeX Solutions</strong> — Trusted Tech Services Worldwide</p>
+        <p>AI Automation · Web Development · Cybersecurity · Digital Marketing</p>
+        <p><a href="https://safexsolutions.com/" target="_blank" rel="noopener">safexsolutions.com</a></p>
+      </div>
+      <div class="foot-col">
+        <p><strong>Your point of contact</strong></p>
+        <p>Aqsa Basheer</p>
+        <p><a href="/cdn-cgi/l/email-protection#7819090b191310111412114a381f15191114561b1715"><span class="__cf_email__" data-cfemail="64051517050f0c0d080e0d56240309050d084a070b09">[email&#160;protected]</span></a></p>
+        <p>Karachi, Pakistan · <a href="#contact">Request a free consultation</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 SafeX Solutions · Securing Technology. Powering Growth. Creating Impact.</div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2ba8921deb208f5',t:'MTc4NjgyMTQwNw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
